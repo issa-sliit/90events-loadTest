@@ -1,0 +1,24 @@
+{
+  "name": "90events-loadtest",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "k6 run booking_test.js",
+    "report:json": "k6 run --out json=reports/results.json booking_test.js",
+    "report:html": "node generate_html_report.js",
+    "report": "npm run report:json && npm run report:html",
+    "docker": "docker-compose up --build --abort-on-container-exit"
+  },
+  "keywords": [
+    "k6",
+    "load-testing",
+    "performance",
+    "booking",
+    "90events"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "puppeteer": "^25.3.0"
+  }
+}

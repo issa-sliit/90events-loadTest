@@ -1,0 +1,27 @@
+name: Run k6 booking load test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  loadtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run k6 load test
+        uses: docker://loadimpact/k6:latest
+        with:
+          args: run --out json=reports/results.json booking_test.js
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          LOGIN_PATH: ${{ secrets.LOGIN_PATH }}
+          EVENT_ID: ${{ secrets.EVENT_ID }}
+          VENUE_ID: ${{ secrets.VENUE_ID }}
+          PAYMENT_PATH: ${{ secrets.PAYMENT_PATH }}
+          REQUEST_TIMEOUT: ${{ secrets.REQUEST_TIMEOUT }}
+          SEAT_COUNT: ${{ secrets.SEAT_COUNT }}

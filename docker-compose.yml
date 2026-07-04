@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+  loadtest:
+    build: .
+    volumes:
+      - ./:/test
+    working_dir: /test
+    environment:
+      - BASE_URL=${BASE_URL}
+      - LOGIN_PATH=${LOGIN_PATH}
+      - EVENT_ID=${EVENT_ID}
+      - VENUE_ID=${VENUE_ID}
+      - PAYMENT_PATH=${PAYMENT_PATH}
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT}
+      - SEAT_COUNT=${SEAT_COUNT}
+    command: ["run", "booking_test.js"]
